@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String          @id @default(cuid())
+  email     String          @unique
+  password  String
+  createdAt DateTime        @default(now())
+  pokedex   CaughtPokemon[]
+}
+
+model Pokemon {
+  id          Int             @id
+  name        String
+  category    String
+  height      String
+  weight      String
+  types       String
+  weaknesses  String
+  abilities   String
+  evolutions  String
+  description String
+  imageUrl    String
+  caughtBy    CaughtPokemon[]
+}
+
+model CaughtPokemon {
+  id        String   @id @default(cuid())
+  userId    String
+  pokemonId Int
+  caughtAt  DateTime @default(now())
+  nickname  String?
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pokemon   Pokemon  @relation(fields: [pokemonId], references: [id])
+
+  @@unique([userId, pokemonId])
+}

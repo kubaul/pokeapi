@@ -1,0 +1,3 @@
+{
+  "/api/pokedex/[pokemonId]/route": "app/api/pokedex/[pokemonId]/route.js"
+}
