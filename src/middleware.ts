@@ -3,10 +3,12 @@ import { NextRequest, NextResponse } from "next/server";
 const allowedOriginPatterns = [
   /^http:\/\/localhost(:\d+)?$/,
   /^http:\/\/127\.0\.0\.1(:\d+)?$/,
+  /^http:\/\/192\.168\.\d{1,3}\.\d{1,3}(:\d+)?$/,
+  /^http:\/\/10\.\d{1,3}\.\d{1,3}\.\d{1,3}(:\d+)?$/,
 ];
 
 function isAllowedOrigin(origin: string | null): boolean {
-  if (!origin) return false;
+  if (!origin) return true; // React Native nie wysyła Origin
   return allowedOriginPatterns.some((pattern) => pattern.test(origin));
 }
 
